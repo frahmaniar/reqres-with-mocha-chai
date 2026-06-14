@@ -1,27 +1,41 @@
 # API Testing Project - Master Data Users (ReqRes API)
 
-Project ini berisi API Testing untuk module Master Data Users menggunakan **Mocha + Chai + TypeScript**.
+This project contains API Testing for the Master Data Users module using **Mocha + Chai + TypeScript**.
 
-## Struktur Project
+## Project Structure
 
 ```
 edts-api-test/
 ├── src/
 │   ├── config/
-│   │   └── index.ts          # Konfigurasi API (base URL, timeout, status codes)
+│   │   └── index.ts              # API configuration (base URL, timeout, status codes)
 │   ├── types/
-│   │   └── index.ts          # TypeScript interfaces
+│   │   └── index.ts              # TypeScript interfaces
 │   ├── helpers/
-│   │   └── index.ts          # Helper functions untuk generate test data
+│   │   ├── index.ts              # Helper exports
+│   │   ├── assertions.ts          # Custom assertion helpers
+│   │   └── response-parser.ts   # Response wrapper utilities
 │   └── test/
-│       └── users.test.ts     # Test cases untuk semua endpoint
-├── dist/                     # Output compiled JavaScript
+│       ├── base.ts                # Shared chai setup & apiRequest
+│       ├── e2e/
+│       │   └── user-lifecycle.test.ts   # E2E CRUD tests
+│       └── endpoints/
+│           ├── step1-post-users.test.ts     # POST /api/users
+│           ├── step2-get-users.test.ts      # GET /api/users?page=2
+│           ├── step3-put-users.test.ts      # PUT /api/users/2
+│           ├── step4-get-user-detail.test.ts # GET /api/users/2
+│           └── step5-delete-users.test.ts   # DELETE /api/users/2
+├── reports/
+│   ├── README.md                  # Reports documentation
+│   ├── allure-results/            # Allure raw results
+│   └── allure-report/             # Allure HTML report
+├── dist/                          # Compiled JavaScript output
 ├── package.json
 ├── tsconfig.json
 └── .mocharc.json
 ```
 
-## API Endpoints yang Diuji
+## API Endpoints Tested
 
 | Step | Method | Endpoint | Description |
 |------|--------|----------|-------------|
@@ -45,50 +59,50 @@ npm install
 npm run build
 ```
 
-### 3. Jalankan Tests
+### 3. Run Tests
 
-Tanpa API Key (beberapa test akan skip karena ReqRes memerlukan authentication):
+Without API Key (some tests will skip due to ReqRes requiring authentication):
 ```bash
 npm test
 ```
 
-Dengan API Key (untuk full test coverage):
+With API Key (for full test coverage):
 ```bash
 REQRES_API_KEY=your_api_key_here npm test
 ```
 
-## Mendapatkan API Key
+## Getting API Key
 
-ReqRes API sekarang memerlukan API key untuk authentication:
+ReqRes API now requires an API key for authentication:
 
-1. Kunjungi https://app.reqres.in/api-keys
-2. Buat free API key
-3. Set environment variable `REQRES_API_KEY`
+1. Visit https://app.reqres.in/api-keys
+2. Create a free API key
+3. Set the `REQRES_API_KEY` environment variable
 
 ## Test Coverage
 
 ### Step 1: POST /api/users - Create New User
 
 **Positive Cases:**
-- Create user dengan name dan job valid
-- Create user dengan special characters
-- Create user dengan data panjang
+- Create user with valid name and job
+- Create user with special characters
+- Create user with long data
 
 **Negative Cases:**
-- Create user tanpa name
-- Create user tanpa job
-- Create user dengan request body kosong
-- Create user dengan field tambahan yang tidak dikenal
+- Create user without name
+- Create user without job
+- Create user with empty request body
+- Create user with unknown fields
 
 ### Step 2: GET /api/users?page=2 - Get All User Paged
 
 **Positive Cases:**
 - Return paginated list of users
-- Validasi struktur data user
-- Validasi pagination metadata
+- Validate user data structure
+- Validate pagination metadata
 
 **Negative Cases:**
-- Page yang tidak ada (empty data)
+- Non-existent page (empty data)
 - Missing page parameter
 - Invalid page parameter
 - Negative page parameter
@@ -96,12 +110,12 @@ ReqRes API sekarang memerlukan API key untuk authentication:
 ### Step 3: PUT /api/users/2 - Update User
 
 **Positive Cases:**
-- Update user dengan data valid
-- Update user dengan partial data
-- Update user dengan numeric job field
+- Update user with valid data
+- Update user with partial data
+- Update user with numeric job field
 
 **Negative Cases:**
-- Update user yang tidak ada
+- Update non-existent user
 - Empty request body
 - Invalid user id format
 - Extremely long update data
@@ -109,12 +123,12 @@ ReqRes API sekarang memerlukan API key untuk authentication:
 ### Step 4: GET /api/users/2 - View Detail Single User
 
 **Positive Cases:**
-- Return user details untuk id valid
-- Validasi complete data structure
-- Validasi support data
+- Return user details for valid id
+- Validate complete data structure
+- Validate support data
 
 **Negative Cases:**
-- User id yang tidak ada (404)
+- Non-existent user id (404)
 - Invalid user id format
 - Zero user id
 - Negative user id
@@ -124,11 +138,11 @@ ReqRes API sekarang memerlukan API key untuk authentication:
 
 **Positive Cases:**
 - Delete user successfully
-- Return no content dengan empty body
-- Validasi response headers
+- Return no content with empty body
+- Validate response headers
 
 **Negative Cases:**
-- Delete user yang tidak ada
+- Delete non-existent user
 - Invalid id format
 - Zero id
 - Negative id
@@ -137,7 +151,7 @@ ReqRes API sekarang memerlukan API key untuk authentication:
 ### E2E Integration Tests
 
 - Full CRUD cycle: Create -> Read -> Update -> Delete
-- Verifikasi user tidak ada setelah deletion
+- Verify user deletion
 
 ## Commands
 
@@ -148,16 +162,44 @@ npm run build
 # Run tests
 npm test
 
-# Run tests dengan watch mode
+# Run tests with watch mode
 npm run test:watch
 
-# Clean dist folder
+# Run tests with Allure reporter
+npm run test:allure
+
+# Generate Allure report
+npm run allure:report
+
+# Open Allure report in browser
+npm run allure:open
+
+# Clean reports and dist folder
+npm run allure:clean
 npm run clean
 ```
 
-## Catatan
+## Custom Assertions
 
-- Semua test menggunakan **Chai** assertions untuk validasi response
-- Timeout default adalah 30 detik per test
-- API key dapat diset melalui environment variable `REQRES_API_KEY`
-- Tanpa API key, beberapa test akan mengembalikan status 401 (Unauthorized)
+The project includes reusable assertion helpers for cleaner test code:
+
+| Helper | Description |
+|--------|-------------|
+| `assertStatusCreated(res)` | Validate 201 status |
+| `assertStatusSuccess(res)` | Validate 200 status |
+| `assertStatusNoContent(res)` | Validate 204 status |
+| `assertStatusNotFound(res)` | Validate 404 status |
+| `assertUserCreatedResponse(res, user)` | Validate create user response |
+| `assertUserUpdatedResponse(res, user)` | Validate update user response |
+| `assertPaginatedResponse(res)` | Validate paginated response |
+| `assertPaginationMetadata(res)` | Validate pagination metadata |
+| `assertSupportData(res)` | Validate support object |
+| `assertEmptyBody(res)` | Validate empty body |
+| `assertEmptyDataArray(res)` | Validate empty data array |
+
+## Notes
+
+- All tests use **Chai** assertions for response validation
+- Default timeout is 30 seconds per test
+- API key can be set via `REQRES_API_KEY` environment variable
+- Without API key, some tests will return 401 (Unauthorized) status

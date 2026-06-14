@@ -1,5 +1,9 @@
 import { expect, createApiRequest } from '../base';
 import { generateUpdatedUser } from '../../helpers';
+import {
+  assertStatusSuccess,
+  assertUserUpdatedResponse
+} from '../helpers/assertions';
 
 describe('Step 3: PUT /api/users/2 - Update User', () => {
   const api = createApiRequest();
@@ -10,11 +14,8 @@ describe('Step 3: PUT /api/users/2 - Update User', () => {
 
       api.put('/users/2').send(updatedData).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
-        expect(res.body).to.be.an('object');
-        expect(res.body).to.have.property('name').equal(updatedData.name);
-        expect(res.body).to.have.property('job').equal(updatedData.job);
-        expect(res.body).to.have.property('updatedAt');
+        assertStatusSuccess(res);
+        assertUserUpdatedResponse(res, updatedData);
         done();
       });
     });
@@ -24,7 +25,7 @@ describe('Step 3: PUT /api/users/2 - Update User', () => {
 
       api.put('/users/2').send(partialUpdate).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
+        assertStatusSuccess(res);
         expect(res.body).to.have.property('name').equal(partialUpdate.name);
         done();
       });
@@ -33,7 +34,7 @@ describe('Step 3: PUT /api/users/2 - Update User', () => {
     it('should update user with numeric job field', (done) => {
       api.put('/users/2').send({ name: 'TestUser', job: 12345 }).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
+        assertStatusSuccess(res);
         done();
       });
     });
@@ -45,7 +46,7 @@ describe('Step 3: PUT /api/users/2 - Update User', () => {
 
       api.put('/users/99999').send(updatedData).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
+        assertStatusSuccess(res);
         done();
       });
     });
@@ -53,7 +54,7 @@ describe('Step 3: PUT /api/users/2 - Update User', () => {
     it('should handle empty request body', (done) => {
       api.put('/users/2').send({}).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
+        assertStatusSuccess(res);
         done();
       });
     });
@@ -72,7 +73,7 @@ describe('Step 3: PUT /api/users/2 - Update User', () => {
 
       api.put('/users/2').send(longUpdate).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
+        assertStatusSuccess(res);
         done();
       });
     });

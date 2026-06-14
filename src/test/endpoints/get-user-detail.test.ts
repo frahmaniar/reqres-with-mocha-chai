@@ -1,5 +1,11 @@
 import { expect, createApiRequest } from '../base';
 import { UserData } from '../../types';
+import {
+  assertStatusSuccess,
+  assertStatusNotFound,
+  assertSingleUserData,
+  assertSupportData
+} from '../helpers/assertions';
 
 describe('Step 4: GET /api/users/2 - View Detail Single User', () => {
   const api = createApiRequest();
@@ -8,14 +14,9 @@ describe('Step 4: GET /api/users/2 - View Detail Single User', () => {
     it('should return single user details for valid id', (done) => {
       api.get('/users/2').end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
-        expect(res.body).to.be.an('object');
+        assertStatusSuccess(res);
         expect(res.body).to.have.property('data');
         expect(res.body.data).to.have.property('id').equal(2);
-        expect(res.body.data).to.have.property('first_name');
-        expect(res.body.data).to.have.property('last_name');
-        expect(res.body.data).to.have.property('avatar');
-        expect(res.body.data).to.have.property('email');
         done();
       });
     });
@@ -23,16 +24,9 @@ describe('Step 4: GET /api/users/2 - View Detail Single User', () => {
     it('should return user with complete data structure', (done) => {
       api.get('/users/1').end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
+        assertStatusSuccess(res);
         const userData = res.body.data as UserData;
-
-        expect(userData).to.have.property('id');
-        expect(typeof userData.id).to.equal('number');
-        expect(userData).to.have.property('first_name');
-        expect(typeof userData.first_name).to.equal('string');
-        expect(userData).to.have.property('last_name');
-        expect(userData).to.have.property('avatar');
-        expect(userData).to.have.property('email');
+        assertSingleUserData(userData);
         done();
       });
     });
@@ -40,10 +34,8 @@ describe('Step 4: GET /api/users/2 - View Detail Single User', () => {
     it('should return support data with ad property', (done) => {
       api.get('/users/2').end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
-        expect(res.body).to.have.property('support');
-        expect(res.body.support).to.have.property('url');
-        expect(res.body.support).to.have.property('text');
+        assertStatusSuccess(res);
+        assertSupportData(res);
         done();
       });
     });
@@ -53,7 +45,7 @@ describe('Step 4: GET /api/users/2 - View Detail Single User', () => {
     it('should return 404 for non-existent user id', (done) => {
       api.get('/users/99999').end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(404);
+        assertStatusNotFound(res);
         done();
       });
     });

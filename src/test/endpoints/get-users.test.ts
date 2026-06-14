@@ -1,5 +1,11 @@
 import { expect, createApiRequest } from '../base';
 import { PagedUsersResponse } from '../../types';
+import {
+  assertStatusSuccess,
+  assertPaginatedResponse,
+  assertPaginationMetadata,
+  assertEmptyDataArray
+} from '../helpers/assertions';
 
 describe('Step 2: GET /api/users?page=2 - Get All User Paged', () => {
   const api = createApiRequest();
@@ -8,13 +14,8 @@ describe('Step 2: GET /api/users?page=2 - Get All User Paged', () => {
     it('should return paginated list of users', (done) => {
       api.get('/users').query({ page: 2 }).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
-        expect(res.body).to.be.an('object');
-        expect(res.body).to.have.property('page').equal(2);
-        expect(res.body).to.have.property('per_page');
-        expect(res.body).to.have.property('total');
-        expect(res.body).to.have.property('total_pages');
-        expect(res.body).to.have.property('data').to.be.an('array');
+        assertStatusSuccess(res);
+        assertPaginatedResponse(res);
         expect(res.body.data.length).to.be.greaterThan(0);
         done();
       });
@@ -39,11 +40,7 @@ describe('Step 2: GET /api/users?page=2 - Get All User Paged', () => {
       api.get('/users').query({ page: 1 }).end((err, res) => {
         expect(err).to.be.null;
         const response = res.body as PagedUsersResponse;
-        expect(response.page).to.be.a('number');
-        expect(response.per_page).to.be.a('number');
-        expect(response.total).to.be.a('number');
-        expect(response.total_pages).to.be.a('number');
-        expect(response.total_pages).to.be.greaterThan(0);
+        assertPaginationMetadata(response);
         done();
       });
     });
@@ -53,8 +50,8 @@ describe('Step 2: GET /api/users?page=2 - Get All User Paged', () => {
     it('should return empty data for non-existent page', (done) => {
       api.get('/users').query({ page: 9999 }).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
-        expect(res.body.data).to.be.an('array').that.is.empty;
+        assertStatusSuccess(res);
+        assertEmptyDataArray(res);
         done();
       });
     });
@@ -62,7 +59,7 @@ describe('Step 2: GET /api/users?page=2 - Get All User Paged', () => {
     it('should return page 1 when page parameter is missing', (done) => {
       api.get('/users').end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
+        assertStatusSuccess(res);
         expect(res.body).to.have.property('page');
         done();
       });
@@ -71,7 +68,7 @@ describe('Step 2: GET /api/users?page=2 - Get All User Paged', () => {
     it('should handle invalid page parameter gracefully', (done) => {
       api.get('/users').query({ page: 'invalid' }).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
+        assertStatusSuccess(res);
         done();
       });
     });
@@ -79,7 +76,7 @@ describe('Step 2: GET /api/users?page=2 - Get All User Paged', () => {
     it('should handle negative page parameter', (done) => {
       api.get('/users').query({ page: -1 }).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(200);
+        assertStatusSuccess(res);
         done();
       });
     });

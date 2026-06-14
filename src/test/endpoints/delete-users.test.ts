@@ -1,4 +1,8 @@
 import { expect, createApiRequest } from '../base';
+import {
+  assertStatusNoContent,
+  assertEmptyBody
+} from '../helpers/assertions';
 
 describe('Step 5: DELETE /api/users/2 - Delete User', () => {
   const api = createApiRequest();
@@ -7,8 +11,8 @@ describe('Step 5: DELETE /api/users/2 - Delete User', () => {
     it('should delete existing user successfully', (done) => {
       api.delete('/users/2').end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(204);
-        expect(res.body).to.be.an('object').that.is.empty;
+        assertStatusNoContent(res);
+        assertEmptyBody(res);
         done();
       });
     });
@@ -16,16 +20,16 @@ describe('Step 5: DELETE /api/users/2 - Delete User', () => {
     it('should return no content with empty body', (done) => {
       api.delete('/users/3').end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(204);
-        expect(res.body).to.be.empty;
+        assertStatusNoContent(res);
+        assertEmptyBody(res);
         done();
       });
     });
 
-    it('should delete user with proper response headers', (done) => {
+    it('should delete user successfully', (done) => {
       api.delete('/users/4').end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(204);
+        assertStatusNoContent(res);
         done();
       });
     });

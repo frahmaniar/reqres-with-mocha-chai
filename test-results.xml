@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="25.312" tests="7" failures="6">
+  <testsuite name="Root Suite" timestamp="2026-06-14T14:31:59" tests="0" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Step 1: POST /api/users - Create New User" timestamp="2026-06-14T14:31:59" tests="0" file="/Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="Positive Test Cases" timestamp="2026-06-14T14:31:59" tests="3" file="/Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js" time="5.129" failures="3">
+    <testcase name="Step 1: POST /api/users - Create New User Positive Test Cases should create a new user with valid name and job" time="2.168" classname="should create a new user with valid name and job">
+      <failure message="expected Response{ _events: {}, …(35), …(2) } to have status code 201 but got 429" type="AssertionError"><![CDATA[AssertionError: expected Response{ _events: {}, …(35), …(2) } to have status code 201 but got 429
+    at assertStatusCreated (dist/test/helpers/assertions.js:7:37)
+    at /Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js:13:54
+    at Request.callback (node_modules/superagent/lib/node/index.js:847:12)
+    at /Users/finarahmaniar/Documents/edts-api-test/node_modules/superagent/lib/node/index.js:1102:18
+    at IncomingMessage.<anonymous> (node_modules/superagent/lib/node/parsers/json.js:21:7)
+    at IncomingMessage.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+      + expected - actual
+
+      -429
+      +201
+      ]]></failure>
+    </testcase>
+    <testcase name="Step 1: POST /api/users - Create New User Positive Test Cases should create user with special characters in name" time="1.632" classname="should create user with special characters in name">
+      <failure message="expected Response{ _events: {}, …(35), …(2) } to have status code 201 but got 429" type="AssertionError"><![CDATA[AssertionError: expected Response{ _events: {}, …(35), …(2) } to have status code 201 but got 429
+    at assertStatusCreated (dist/test/helpers/assertions.js:7:37)
+    at /Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js:22:54
+    at Request.callback (node_modules/superagent/lib/node/index.js:847:12)
+    at /Users/finarahmaniar/Documents/edts-api-test/node_modules/superagent/lib/node/index.js:1102:18
+    at IncomingMessage.<anonymous> (node_modules/superagent/lib/node/parsers/json.js:21:7)
+    at IncomingMessage.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+      + expected - actual
+
+      -429
+      +201
+      ]]></failure>
+    </testcase>
+    <testcase name="Step 1: POST /api/users - Create New User Positive Test Cases should create user with very long name and job" time="1.319" classname="should create user with very long name and job">
+      <failure message="expected Response{ _events: {}, …(35), …(2) } to have status code 201 but got 429" type="AssertionError"><![CDATA[AssertionError: expected Response{ _events: {}, …(35), …(2) } to have status code 201 but got 429
+    at assertStatusCreated (dist/test/helpers/assertions.js:7:37)
+    at /Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js:32:54
+    at Request.callback (node_modules/superagent/lib/node/index.js:847:12)
+    at /Users/finarahmaniar/Documents/edts-api-test/node_modules/superagent/lib/node/index.js:1102:18
+    at IncomingMessage.<anonymous> (node_modules/superagent/lib/node/parsers/json.js:21:7)
+    at IncomingMessage.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+      + expected - actual
+
+      -429
+      +201
+      ]]></failure>
+    </testcase>
+  </testsuite>
+  <testsuite name="Negative Test Cases" timestamp="2026-06-14T14:32:04" tests="4" file="/Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js" time="20.182" failures="3">
+    <testcase name="Step 1: POST /api/users - Create New User Negative Test Cases should return error when name is missing" time="1.519" classname="should return error when name is missing">
+      <failure message="expected { error: &apos;rate_limit_exceeded&apos;, …(14) } to have property &apos;name&apos;" type="AssertionError"><![CDATA[AssertionError: expected { error: 'rate_limit_exceeded', …(14) } to have property 'name'
+    at /Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js:44:54
+    at Request.callback (node_modules/superagent/lib/node/index.js:847:12)
+    at /Users/finarahmaniar/Documents/edts-api-test/node_modules/superagent/lib/node/index.js:1102:18
+    at IncomingMessage.<anonymous> (node_modules/superagent/lib/node/parsers/json.js:21:7)
+    at IncomingMessage.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)]]></failure>
+    </testcase>
+    <testcase name="Step 1: POST /api/users - Create New User Negative Test Cases should return error when job is missing" time="1.438" classname="should return error when job is missing">
+    </testcase>
+    <testcase name="Step 1: POST /api/users - Create New User Negative Test Cases should return error when request body is empty" time="15.002" classname="should return error when request body is empty">
+      <failure message="Timeout of 15000ms exceeded. For async tests and hooks, ensure &quot;done()&quot; is called; if returning a Promise, ensure it resolves. (/Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js)" type="Error"><![CDATA[Error: Timeout of 15000ms exceeded. For async tests and hooks, ensure "done()" is called; if returning a Promise, ensure it resolves. (/Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)]]></failure>
+    </testcase>
+    <testcase name="Step 1: POST /api/users - Create New User Negative Test Cases should handle request with extra unknown fields" time="2.218" classname="should handle request with extra unknown fields">
+      <failure message="expected Response{ _events: {}, …(35), …(2) } to have status code 201 but got 429" type="AssertionError"><![CDATA[AssertionError: expected Response{ _events: {}, …(35), …(2) } to have status code 201 but got 429
+    at assertStatusCreated (dist/test/helpers/assertions.js:7:37)
+    at /Users/finarahmaniar/Documents/edts-api-test/dist/test/endpoints/step1-post-users.test.js:66:54
+    at Request.callback (node_modules/superagent/lib/node/index.js:847:12)
+    at /Users/finarahmaniar/Documents/edts-api-test/node_modules/superagent/lib/node/index.js:1102:18
+    at IncomingMessage.<anonymous> (node_modules/superagent/lib/node/parsers/json.js:21:7)
+    at IncomingMessage.emit (node:events:520:35)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21)
+
+      + expected - actual
+
+      -429
+      +201
+      ]]></failure>
+    </testcase>
+  </testsuite>
+</testsuites>

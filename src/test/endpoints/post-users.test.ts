@@ -1,6 +1,10 @@
 import { expect, createApiRequest } from '../base';
 import { User } from '../../types';
 import { generateRandomUser, generateInvalidUser } from '../../helpers';
+import {
+  assertStatusCreated,
+  assertUserCreatedResponse
+} from '../helpers/assertions';
 
 describe('Step 1: POST /api/users - Create New User', () => {
   const api = createApiRequest();
@@ -11,12 +15,8 @@ describe('Step 1: POST /api/users - Create New User', () => {
 
       api.post('/users').send(newUser).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(201);
-        expect(res.body).to.be.an('object');
-        expect(res.body).to.have.property('name').equal(newUser.name);
-        expect(res.body).to.have.property('job').equal(newUser.job);
-        expect(res.body).to.have.property('id');
-        expect(res.body).to.have.property('createdAt');
+        assertStatusCreated(res);
+        assertUserCreatedResponse(res, newUser);
         done();
       });
     });
@@ -26,9 +26,9 @@ describe('Step 1: POST /api/users - Create New User', () => {
 
       api.post('/users').send(specialUser).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(201);
-        expect(res.body).to.have.property('name').equal(specialUser.name);
-        expect(res.body).to.have.property('job').equal(specialUser.job);
+        assertStatusCreated(res);
+        expect(res.body.name).to.equal(specialUser.name);
+        expect(res.body.job).to.equal(specialUser.job);
         done();
       });
     });
@@ -38,7 +38,7 @@ describe('Step 1: POST /api/users - Create New User', () => {
 
       api.post('/users').send(longUser).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(201);
+        assertStatusCreated(res);
         expect(res.body.name).to.have.lengthOf(100);
         expect(res.body.job).to.have.lengthOf(100);
         done();
@@ -78,7 +78,7 @@ describe('Step 1: POST /api/users - Create New User', () => {
 
       api.post('/users').send(userWithExtra).end((err, res) => {
         expect(err).to.be.null;
-        expect(res).to.have.status(201);
+        assertStatusCreated(res);
         expect(res.body).to.be.an('object');
         done();
       });

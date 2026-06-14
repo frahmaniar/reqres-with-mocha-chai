@@ -1,8 +1,5 @@
 {
-  "require": "ts-node/register",
-  "extension": ["ts"],
-  "spec": "src/**/*.test.ts",
   "timeout": 30000,
-  "reporter": "spec",
+  "reporter": ["spec", "allure-mocha"],
   "color": true
 }
