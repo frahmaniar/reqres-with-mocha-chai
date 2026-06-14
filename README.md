@@ -20,11 +20,11 @@ edts-api-test/
 │       ├── e2e/
 │       │   └── user-lifecycle.test.ts   # E2E CRUD tests
 │       └── endpoints/
-│           ├── step1-post-users.test.ts     # POST /api/users
-│           ├── step2-get-users.test.ts      # GET /api/users?page=2
-│           ├── step3-put-users.test.ts      # PUT /api/users/2
-│           ├── step4-get-user-detail.test.ts # GET /api/users/2
-│           └── step5-delete-users.test.ts   # DELETE /api/users/2
+│           ├── post-users.test.ts     # POST /api/users
+│           ├── get-users.test.ts      # GET /api/users?page=2
+│           ├── put-users.test.ts      # PUT /api/users/2
+│           ├── get-user-detail.test.ts # GET /api/users/2
+│           └── delete-users.test.ts   # DELETE /api/users/2
 ├── reports/
 │   ├── README.md                  # Reports documentation
 │   ├── allure-results/            # Allure raw results
@@ -78,6 +78,23 @@ ReqRes API now requires an API key for authentication:
 1. Visit https://app.reqres.in/api-keys
 2. Create a free API key
 3. Set the `REQRES_API_KEY` environment variable
+
+### Environment Configuration
+
+Create a `.env` file in the project root with the following variables:
+
+```env
+# ReqRes API Key (get from https://app.reqres.in/api-keys)
+REQRES_API_KEY=your_api_key_here
+
+# API Configuration
+BASE_URL=https://reqres.in/api
+```
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `REQRES_API_KEY` | Your ReqRes API key | - |
+| `BASE_URL` | API base URL | https://reqres.in/api |
 
 ## Test Coverage
 
@@ -165,6 +182,8 @@ npm test
 # Run tests with watch mode
 npm run test:watch
 
+
+# Allure report need to maintain
 # Run tests with Allure reporter
 npm run test:allure
 
@@ -201,5 +220,5 @@ The project includes reusable assertion helpers for cleaner test code:
 
 - All tests use **Chai** assertions for response validation
 - Default timeout is 30 seconds per test
-- API key can be set via `REQRES_API_KEY` environment variable
+- Configuration is managed via `.env` file (no hardcoded values)
 - Without API key, some tests will return 401 (Unauthorized) status

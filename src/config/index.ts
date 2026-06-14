@@ -1,5 +1,8 @@
+import dotenv from 'dotenv';
+dotenv.config();
+
 export const config = {
-  baseUrl: 'https://reqres.in/api',
+  baseUrl: process.env.BASE_URL || 'https://reqres.in/api',
   apiKey: process.env.REQRES_API_KEY || '',
   timeout: 30000,
   expectedStatus: {
