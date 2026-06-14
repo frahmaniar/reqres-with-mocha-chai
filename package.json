@@ -4,7 +4,7 @@
   "description": "API Tests for Master Data Users using Mocha + Chai + TypeScript",
   "main": "dist/index.js",
   "scripts": {
-    "test": "npx mocha --no-config --timeout 30000 'dist/test/users.test.js'",
+    "test": "npx mocha --no-config --timeout 30000 'dist/test/**/*.test.js'",
     "test:watch": "npx mocha --require ts-node/register 'src/**/*.test.ts' --watch",
     "build": "tsc",
     "clean": "rm -rf dist"
